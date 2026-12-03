@@ -1,0 +1,72 @@
+{
+  "prepared_on": "2026-12-03",
+  "method": "Comprobaciones estáticas en memoria, sin ejecutar procesos o abrir navegador del computador del usuario.",
+  "passed": true,
+  "files_checked": [
+    {
+      "path": "politicas/privacidad-mis-finanzas.html",
+      "characters": 11617,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "politicas/privacidad-imagedetect.html",
+      "characters": 10821,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "politicas/privacidad-ito-pro.html",
+      "characters": 11346,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "formularios/seguridad-datos-propuestas.json",
+      "characters": 23121,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "formularios/seguridad-datos-propuestas.md",
+      "characters": 16699,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "verificaciones-pendientes.json",
+      "characters": 6683,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "versiones-distribuidas.csv",
+      "characters": 541,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "ubicacion/permisos-ubicacion.md",
+      "characters": 6858,
+      "static_checks_passed": true,
+      "errors": []
+    },
+    {
+      "path": "README.md",
+      "characters": 6948,
+      "static_checks_passed": true,
+      "errors": []
+    }
+  ],
+  "checks_not_performed": [
+    "Renderizado visual en navegador",
+    "HTTP y enlaces externos",
+    "Compatibilidad real en dispositivos móviles",
+    "Versiones distribuidas de Google Play",
+    "Respaldo completo de Hosting",
+    "Funcionamiento de eliminación y soporte",
+    "Veracidad final contra configuraciones de producción"
+  ],
+  "publication_allowed": false,
+  "console_submission_allowed": false
+}

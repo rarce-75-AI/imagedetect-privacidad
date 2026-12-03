@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "prepared_on": "2026-12-03",
+  "status": "BORRADOR_NO_IMPORTAR_NI_ENVIAR",
+  "console_saved": false,
+  "distributed_versions_verified": false,
+  "scope": "Cada formulario debe cubrir todos los artefactos distribuidos y canales activos del mismo paquete, con sus diferencias. DEV de otro paquete no reemplaza la evaluación del paquete oficial.",
+  "legend": {
+    "SI": "Propuesta sustentada en el informe; bloqueada hasta contrastar artefactos activos.",
+    "SI_PROPUESTO": "Propuesta sujeta a SDK y configuración efectiva.",
+    "VERIFICAR": "No completar automáticamente.",
+    "NO_EN_FLUJOS_LOCALES": "No recopilado para Play si únicamente se procesa localmente; el tratamiento local sí figura en privacidad.",
+    "null": "Dato no verificado; no convertir a false."
+  },
+  "global_fields": [
+    {
+      "field": "¿La app recopila o comparte alguno de los tipos de datos requeridos?",
+      "proposed_answer": "SÍ",
+      "condition": "Hay flujos externos de compras/licencias y SDK. Confirmar la unión de todos los artefactos activos del paquete. No responder «No» por procesamiento local del contenido."
+    },
+    {
+      "field": "¿Todos los datos de usuario recopilados se cifran en tránsito?",
+      "proposed_answer": "SÍ PROPUESTO; NO CONFIRMADO",
+      "condition": "Endpoints propios auditados HTTPS y SDK documentados. Requiere inventario completo del artefacto distribuido y revisión de todas las rutas de salida. No es una afirmación de cifrado local ni de extremo a extremo."
+    },
+    {
+      "field": "¿Se ofrece un mecanismo para solicitar eliminación de datos?",
+      "proposed_answer": "PENDIENTE VERIFICACIÓN OPERATIVA",
+      "condition": "Se preparó contacto en las políticas. Probar recepción, identidad, categorías, conservación y supresión real antes de marcar «Sí»."
+    },
+    {
+      "field": "¿Existe revisión de seguridad independiente?",
+      "proposed_answer": "NO ACREDITADA",
+      "condition": "No existe evidencia de una revisión independiente reconocida. No marcar esta opción."
+    },
+    {
+      "field": "¿Datos compartidos con terceros?",
+      "proposed_answer": "NO CERRAR CON UN «SÍ» O «NO» GLOBAL",
+      "condition": "Decidir por categoría y destinatario. Los proveedores que actúan por cuenta del desarrollador y acciones expresas del usuario pueden acogerse a excepciones; la recopilación por SDK igualmente cuenta."
+    },
+    {
+      "field": "¿Datos procesados de forma efímera?",
+      "proposed_answer": "NO APLICAR POR DEFECTO",
+      "condition": "Los datos locales quedan fuera de recopilación si nunca salen. Licencias y compras almacenadas no son efímeras. Retención de audio, SDK y logs pendiente."
+    },
+    {
+      "field": "¿Recopilación opcional u obligatoria?",
+      "proposed_answer": "POR CATEGORÍA",
+      "condition": "La compra puede ser opcional; el SDK automático puede no serlo. ITO requiere cuenta para acceso autenticado. No declarar opcional solo porque Android muestra un permiso."
+    },
+    {
+      "field": "¿Audiencia infantil / compromiso con Familias?",
+      "proposed_answer": "VERIFICAR FICHA Y AUDIENCIA ACTIVA",
+      "condition": "No se verificó este formulario en Console. No inferir la audiencia de la edad del desarrollador ni de las fotografías analizadas."
+    }
+  ],
+  "apps": [
+    {
+      "app": "Mis Finanzas",
+      "package": "cl.rarce.finanzashogar",
+      "reference": "V95 / 1.2.95",
+      "source_commit": "4544374f398457e2c82e08ada54b5f2bccd74882",
+      "source_url": "https://github.com/rarce-75-AI/Mis_Gastos_Chile/tree/4544374f398457e2c82e08ada54b5f2bccd74882",
+      "active_version": null,
+      "privacy_file": "politicas/privacidad-mis-finanzas.html",
+      "verified_privacy_url": null,
+      "account_creation": "No identificado en flujos revisados; verificar artefacto activo y Console",
+      "data_types": [
+        {
+          "category": "Información financiera / Historial de compras",
+          "collection_proposal": "SI",
+          "purposes": [
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "Opcional para PRO; verificar comportamiento de consulta al iniciar",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "purchaseToken enviado al backend y validado con Google Play; no es número de tarjeta.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V04"
+          ]
+        },
+        {
+          "category": "Identificadores de dispositivo u otros",
+          "collection_proposal": "SI",
+          "purposes": [
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento",
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR; identificador de tester opcional, telemetría del SDK puede ser automática",
+          "ephemeral_processing": false,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Código de acceso de prueba más ID de instalación; ML Kit documenta IDs de instalación.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V04"
+          ]
+        },
+        {
+          "category": "Información y rendimiento de la app / Diagnósticos u otros datos de rendimiento",
+          "collection_proposal": "SI_PROPUESTO",
+          "purposes": [
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR configuración y versión de ML Kit",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "ML Kit documenta métricas y errores. Seleccionar subtipos que realmente correspondan; no asumir Crashlytics.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        },
+        {
+          "category": "Actividad en la app / Interacciones con aplicaciones",
+          "collection_proposal": "VERIFICAR",
+          "purposes": [
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR",
+          "basis": "Eventos técnicos de ML Kit no se deben equiparar automáticamente a eventos de navegación de la aplicación.",
+          "verification_required": [
+            "V03"
+          ]
+        },
+        {
+          "category": "Información financiera / Otra información financiera",
+          "collection_proposal": "NO_EN_FLUJOS_LOCALES",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Registros manuales e importación opcionales",
+          "ephemeral_processing": null,
+          "sharing_proposal": "NO si solo local; compartir/exportar por elección exige revisar excepción",
+          "basis": "Movimientos, cartolas importadas y metadatos bancarios se procesan y guardan localmente en los flujos auditados.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V05"
+          ]
+        },
+        {
+          "category": "Fotos y vídeos / Fotos; Archivos y documentos",
+          "collection_proposal": "NO_EN_FLUJOS_LOCALES",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_ACCION_USUARIO",
+          "basis": "Adjuntos y OCR locales. El servidor de licencias no recibe el comprobante por ese flujo.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V05"
+          ]
+        },
+        {
+          "category": "Archivos de audio / Grabaciones de voz u otros sonidos",
+          "collection_proposal": "VERIFICAR",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_SERVICIO_DE_VOZ",
+          "basis": "Android recibe la acción de reconocimiento; la app recibe texto y no graba audio. Determinar tratamiento del proveedor y alcance de las excepciones de transferencia antes de seleccionar.",
+          "verification_required": [
+            "V01",
+            "V06"
+          ]
+        },
+        {
+          "category": "Información personal / Nombre, correo, ID de usuario",
+          "collection_proposal": "VERIFICAR",
+          "purposes": [
+            "Gestión de la cuenta"
+          ],
+          "optional_or_required": "VERIFICAR",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR",
+          "basis": "No se identificó inicio de sesión propio en los flujos revisados. No añadir correo como dato recopilado en la app solo porque existe un canal de soporte.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        },
+        {
+          "category": "Ubicación precisa o aproximada",
+          "collection_proposal": "NO_POR_FUNCION_GPS_AUDITADA",
+          "purposes": [],
+          "optional_or_required": "No aplicable al flujo financiero",
+          "ephemeral_processing": null,
+          "sharing_proposal": "NO_POR_FUNCION_GPS_AUDITADA",
+          "basis": "No uso GPS identificado en fuentes seleccionadas. El manifiesto final y el resto de SDK pueden cambiar la respuesta.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "ImageDetect",
+      "package": "cl.limpiagaleria",
+      "reference": "beta 119 (main auditado declaraba beta 98)",
+      "source_commit": "a2a3df18508cfaf19e841105cf141f84e4b39829",
+      "source_url": "https://github.com/rarce-75-AI/Limpia_Galeria/tree/a2a3df18508cfaf19e841105cf141f84e4b39829",
+      "active_version": null,
+      "privacy_file": "politicas/privacidad-imagedetect.html",
+      "verified_privacy_url": null,
+      "account_creation": "No identificado en flujos revisados; código de tester no equivale automáticamente a cuenta",
+      "data_types": [
+        {
+          "category": "Información financiera / Historial de compras",
+          "collection_proposal": "SI",
+          "purposes": [
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "Opcional para PRO",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Token PRO enviado a verificación de KIMORA y consulta a Google Play.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V04"
+          ]
+        },
+        {
+          "category": "Identificadores de dispositivo u otros",
+          "collection_proposal": "SI",
+          "purposes": [
+            "Analítica",
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "VERIFICAR; testers opcionales, SDK puede ser automático",
+          "ephemeral_processing": false,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Identificador de instalación de acceso temporal y datos técnicos de ML Kit.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V04"
+          ]
+        },
+        {
+          "category": "Información y rendimiento de la app / Diagnósticos u otros datos de rendimiento",
+          "collection_proposal": "SI_PROPUESTO",
+          "purposes": [
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "ML Kit: métricas técnicas y códigos de error; confirmar subtipos y SDK resueltos.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        },
+        {
+          "category": "Actividad en la app / Interacciones con aplicaciones",
+          "collection_proposal": "VERIFICAR",
+          "purposes": [
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR",
+          "basis": "Distinguir eventos técnicos de ML Kit de seguimiento de interacciones de usuario.",
+          "verification_required": [
+            "V03"
+          ]
+        },
+        {
+          "category": "Fotos y vídeos / Fotos",
+          "collection_proposal": "NO_EN_ANALISIS_LOCAL",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Permiso de acceso opcional; necesario para analizar imágenes autorizadas",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_ACCION_USUARIO",
+          "basis": "OCR, detección facial y edición descritos son locales. Compartir imagen es una acción elegida por el usuario; verificar su implementación completa.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V05"
+          ]
+        },
+        {
+          "category": "Fotos y vídeos / Vídeos",
+          "collection_proposal": "NO_EN_REFERENCIA_AUDITADA",
+          "purposes": [],
+          "optional_or_required": "No aplicable",
+          "ephemeral_processing": null,
+          "sharing_proposal": "NO_EN_REFERENCIA_AUDITADA",
+          "basis": "Manifiesto fuente sin READ_MEDIA_VIDEO. No atribuir análisis de vídeos por compartir nombre de grupo de permisos.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        },
+        {
+          "category": "Información financiera / Otra información financiera; Archivos y documentos",
+          "collection_proposal": "NO_EN_ANALISIS_LOCAL",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_ACCION_USUARIO",
+          "basis": "Texto de comprobantes, clasificación y correcciones locales; no se envían por verificación PRO.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V05"
+          ]
+        },
+        {
+          "category": "Información personal / Datos biométricos u otra información personal",
+          "collection_proposal": "NO_POR_DETECCION_FACIAL",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "NO_POR_DETECCION_FACIAL",
+          "basis": "ML Kit detecta puntos faciales; no identifica personas. BiometricPrompt devuelve resultado del sistema, no plantillas. No declarar almacenamiento de huellas sin evidencia.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        },
+        {
+          "category": "Ubicación precisa o aproximada",
+          "collection_proposal": "NO_POR_PERMISO_GPS",
+          "purposes": [],
+          "optional_or_required": "No aplicable",
+          "ephemeral_processing": null,
+          "sharing_proposal": "NO_POR_PERMISO_GPS",
+          "basis": "Sin permiso directo de ubicación en el manifiesto revisado. Confirmar manifiesto fusionado y datos derivados de SDK antes de cerrar.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "ITO PRO",
+      "package": "cl.itopro.app",
+      "reference": "build 77 / versionName 1.0.0 en fuentes",
+      "source_commit": "db055f277e98c63baf95ff9993a505b3b7d6904f",
+      "source_url": "https://github.com/rarce-75-AI/ITO_PRO/tree/db055f277e98c63baf95ff9993a505b3b7d6904f",
+      "active_version": null,
+      "privacy_file": "politicas/privacidad-ito-pro.html",
+      "verified_privacy_url": null,
+      "account_creation": "Google/Firebase Auth; verificar formulario de eliminación de cuenta",
+      "deletion_url_candidate": "https://kimora.cl/eliminar-cuenta-ito-pro.html",
+      "deletion_url_verified": false,
+      "data_types": [
+        {
+          "category": "Información personal / Correo electrónico; ID de usuario",
+          "collection_proposal": "SI",
+          "purposes": [
+            "Gestión de la cuenta",
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "Obligatorio para acceso autenticado",
+          "ephemeral_processing": false,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Google Sign-In y Firebase Auth; UID asociado a licencia y autorizaciones.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V04"
+          ]
+        },
+        {
+          "category": "Información personal / Nombre",
+          "collection_proposal": "SI_SI_GOOGLE_LO_PROPORCIONA",
+          "purposes": [
+            "Gestión de la cuenta"
+          ],
+          "optional_or_required": "VERIFICAR necesidad y campos efectivos",
+          "ephemeral_processing": false,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Perfil básico del proveedor; confirmar los campos recibidos y retenidos.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        },
+        {
+          "category": "Información financiera / Historial de compras",
+          "collection_proposal": "SI",
+          "purposes": [
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "Opcional para suscripción",
+          "ephemeral_processing": false,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Token de suscripción y vigencia asociados al UID; subscriptionToken en código servidor.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V04"
+          ]
+        },
+        {
+          "category": "Identificadores de dispositivo u otros",
+          "collection_proposal": "SI_PROPUESTO",
+          "purposes": [
+            "Analítica",
+            "Funcionalidad de la aplicación",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "VERIFICAR ajustes de Analytics, Auth y App Check",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "SDK de Analytics, autenticación e integridad. Un token no se clasifica automáticamente igual que todo ID de hardware.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V07"
+          ]
+        },
+        {
+          "category": "Actividad en la app / Interacciones con aplicaciones",
+          "collection_proposal": "SI_PROPUESTO",
+          "purposes": [
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR opción real de rechazo o consentimiento",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Analytics incorporado y sin desactivación constatada en el informe; confirmar configuración del binario.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V07"
+          ]
+        },
+        {
+          "category": "Información y rendimiento de la app / Diagnósticos u otros datos de rendimiento",
+          "collection_proposal": "VERIFICAR",
+          "purposes": [
+            "Analítica",
+            "Prevención de fraudes, seguridad y cumplimiento"
+          ],
+          "optional_or_required": "VERIFICAR",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "No confundir la dependencia Analytics con Crashlytics. Confirmar cuáles SDK envían qué subtipos.",
+          "verification_required": [
+            "V03",
+            "V07"
+          ]
+        },
+        {
+          "category": "Ubicación aproximada",
+          "collection_proposal": "VERIFICAR_ANALYTICS",
+          "purposes": [
+            "Analítica"
+          ],
+          "optional_or_required": "VERIFICAR",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_PROVEEDOR",
+          "basis": "Analytics puede derivar geografía de datos de red. Es distinta de las coordenadas locales de inspección.",
+          "verification_required": [
+            "V03",
+            "V07"
+          ]
+        },
+        {
+          "category": "Ubicación precisa",
+          "collection_proposal": "NO_EN_GPS_LOCAL_DESCRITO",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_ACCION_USUARIO",
+          "basis": "GPS se guarda localmente e integra informes. Permiso de ubicación y recopilación fuera del equipo son preguntas diferentes.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V05",
+            "V08"
+          ]
+        },
+        {
+          "category": "Fotos; Archivos y documentos; Otra información personal de clientes y profesionales",
+          "collection_proposal": "NO_EN_ARCHIVOS_LOCALES_DESCRITOS",
+          "purposes": [
+            "Funcionalidad de la aplicación"
+          ],
+          "optional_or_required": "Contenido opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_EXCEPCION_ACCION_USUARIO",
+          "basis": "Obras, fotos e informes locales; exportación y compartición por elección. Separar nombre/correo de la cuenta enviados por Auth.",
+          "verification_required": [
+            "V01",
+            "V03",
+            "V05"
+          ]
+        },
+        {
+          "category": "Archivos de audio",
+          "collection_proposal": "NO_EN_FLUJO_PROPIO_IDENTIFICADO",
+          "purposes": [],
+          "optional_or_required": "Dictado del teclado/proveedor opcional",
+          "ephemeral_processing": null,
+          "sharing_proposal": "VERIFICAR_SI_EXISTE_FLUJO_PROPIO",
+          "basis": "No se encontró flujo de grabación propio en la referencia del informe. No extrapolar el de Mis Finanzas a ITO.",
+          "verification_required": [
+            "V01",
+            "V03"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+    "https://developers.google.com/ml-kit/android-data-disclosure",
+    "https://firebase.google.com/docs/android/play-data-disclosure",
+    "https://support.google.com/googleplay/android-developer/answer/16909972?hl=en"
+  ]
+}

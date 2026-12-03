@@ -1,0 +1,88 @@
+{
+  "prepared_on": "2026-12-03",
+  "publication_allowed": false,
+  "console_submission_allowed": false,
+  "checks": [
+    {
+      "id": "V01",
+      "priority": "BLOCKER",
+      "verification": "Versiones efectivamente distribuidas",
+      "access_needed": "Google Play Console autenticada con acceso a los tres paquetes y a Explorador de app bundles y canales.",
+      "evidence_needed": "Por cada canal activo: versionCode, versionName, paquete, release/estado y lista de APK/AAB. Correspondencia con commit o contenido verificable del artefacto.",
+      "current": "SIN VERIFICAR. Las versiones del informe son referencias compiladas, no prueba de distribución.",
+      "completion_rule": "Cubrir todos los artefactos activos del paquete; contrastar solo las diferencias respecto de los commits ya revisados."
+    },
+    {
+      "id": "V02",
+      "priority": "BLOCKER",
+      "verification": "Respaldo completo y estado vigente de kimora.cl",
+      "access_needed": "Google Cloud Shell autenticada para kimora-apps, acceso al directorio existente y permisos de Firebase Hosting.",
+      "evidence_needed": "~/kimora-seo-20261130T184057Z; versión live actual; inventario completo con rutas y hashes; respaldo completo recuperado y comparación de ausencias; configuración Hosting y rewrites.",
+      "current": "NO RECUPERADO. El ZIP KIMORA_WEB_GUIAS_SEO.zip localizado anteriormente es un paquete de cambios; no se trata como respaldo completo.",
+      "completion_rule": "No desplegar si faltan archivos o si se desconoce la versión live actual. No asumir vigente fd20588de00cc9c1."
+    },
+    {
+      "id": "V03",
+      "priority": "BLOCKER",
+      "verification": "Manifiestos fusionados, SDK y salidas del artefacto activo",
+      "access_needed": "Explorador de app bundles y artefactos existentes; entorno remoto para inspeccionarlos sin compilar.",
+      "evidence_needed": "Permisos efectivos directos y transitivos; versiones SDK resueltas; configuración de respaldo; inventario de comunicaciones; confirmación de no subida de contenido en los flujos descritos.",
+      "current": "Parcial en informe previo; no verificadas dependencias transitivas ni binarios.",
+      "completion_rule": "No repetir la auditoría completa: validar el artefacto y revisar únicamente diferencias y cuestiones abiertas."
+    },
+    {
+      "id": "V04",
+      "priority": "BLOCKER",
+      "verification": "Tratamiento real de licencias, compras y eliminación remota",
+      "access_needed": "Acceso de lectura al despliegue/configuración pertinente y a su documentación operativa; no modificar funciones ni bases.",
+      "evidence_needed": "Funciones efectivamente desplegadas; categorías persistidas; plazos de conservación y tratamiento de logs; procedimiento efectivo para eliminación y excepciones legales.",
+      "current": "Código de referencia revisado; despliegue y conservación efectivos no verificados.",
+      "completion_rule": "No prometer plazos ni borrado remoto completo sin evidencia. No registrar tokens ni datos reales en este paquete."
+    },
+    {
+      "id": "V05",
+      "priority": "BLOCKER",
+      "verification": "URLs y flujos de eliminación, exportación y compartición",
+      "access_needed": "Cloud Browser y lectura pública del sitio; revisión de versiones oficiales existentes.",
+      "evidence_needed": "URL vigente de cada política, enlazada desde aplicación y Console; eliminación de cuenta ITO accesible y operativa; comprobación de alcance de eliminación local y de respaldos; flujos de compartir y selectores.",
+      "current": "Rutas de Mis Finanzas e ImageDetect son propuestas. ITO referencia /privacidad-ito-pro.html y /eliminar-cuenta-ito-pro.html desde código; HTTP y operación sin verificar.",
+      "completion_rule": "Conservar URLs existentes si ya están usadas. No marcar eliminación verificada solo por existir un enlace."
+    },
+    {
+      "id": "V06",
+      "priority": "BLOCKER_FINANZAS",
+      "verification": "Servicio de reconocimiento de voz",
+      "access_needed": "Referencia de proveedor y comportamiento en versión oficial/dispositivo de prueba existente; ejecución remota o evidencia ya existente.",
+      "evidence_needed": "Proveedor real, si procesa audio fuera del dispositivo, retención y respuesta del formulario aplicable a la transferencia delegada.",
+      "current": "Puente recibe texto; EXTRA_PREFER_OFFLINE=false. No existe evidencia de almacenamiento directo de audio en el flujo revisado.",
+      "completion_rule": "No afirmar voz exclusivamente local ni marcar efímero sin verificar al proveedor."
+    },
+    {
+      "id": "V07",
+      "priority": "BLOCKER_ITO",
+      "verification": "Analytics y datos derivados",
+      "access_needed": "Configuración de Firebase/Analytics de solo lectura y artefacto distribuido.",
+      "evidence_needed": "Estado de recopilación y consentimiento; identificadores, publicidad/AD_ID si aplica, geografía aproximada, eventos y retención real.",
+      "current": "Firebase Analytics incorporado. Configuración efectiva sin verificar.",
+      "completion_rule": "No inferir ausencia de analítica por ausencia de anuncios ni atribuir automáticamente Crashlytics."
+    },
+    {
+      "id": "V08",
+      "priority": "BLOCKER_UBICACION",
+      "verification": "Permisos de ubicación y declaración de ITO PRO",
+      "access_needed": "Play Console y manifiesto fusionado del artefacto activo; evidencia funcional existente.",
+      "evidence_needed": "targetSdk real, FINE/COARSE/BACKGROUND efectivos; cese de acceso al ocultar la aplicación; formulario preciso disponible; evidencias de necesidad de precisión y persistencia.",
+      "current": "Fuente API36 con FINE/COARSE y captura puntual; sin prueba de necesidad persistente.",
+      "completion_rule": "Declaración honesta; no inventar insuficiencia del botón. Cambios de código fuera de alcance y requieren autorización."
+    },
+    {
+      "id": "V09",
+      "priority": "BLOCKER_EDITORIAL",
+      "verification": "Responsable legal, contacto, audiencia y versión pública del texto",
+      "access_needed": "Datos legales oficiales ya existentes y contacto de soporte; ficha de aplicación en Console.",
+      "evidence_needed": "Identidad legal que actúa bajo KIMORA Software, datos de contacto aplicables, disponibilidad de soporte@kimora.cl, audiencia y países, texto público actualmente usado.",
+      "current": "Marca y dirección recuperadas de política histórica. No comprobada identidad jurídica ni recepción de solicitudes.",
+      "completion_rule": "Sustituir borrador por texto final coherente con hechos verificados. Fijar fecha efectiva y retirar avisos técnicos solo al cerrar los bloqueos."
+    }
+  ]
+}
